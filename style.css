@@ -49,7 +49,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
   background: rgba(253,253,249,0.97);
   backdrop-filter: blur(8px);
   border-top: 2px solid var(--text);
-  border-bottom: 1px solid rgba(184,146,58,0.3);
+  border-bottom: 1px solid rgba(163,25,31,0.3);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -199,7 +199,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
   display: inline-block;
   width: 14px;
   height: 1px;
-  background: #b8923a;
+  background: var(--gold);
   flex-shrink: 0;
 }
 
@@ -293,7 +293,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
 #content h2::before {
   content: '';
   display: block;
-  border-top: 1px solid rgba(184,146,58,0.35);
+  border-top: 1px solid rgba(163,25,31,0.35);
   margin-bottom: 16px;
 }
 
@@ -307,7 +307,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
   margin-top: 48px;
   margin-bottom: 10px;
   scroll-margin-top: calc(var(--topbar) + 20px);
-  border-left: 2px solid #b8923a;
+  border-left: 2px solid var(--gold);
   padding-left: 12px;
   margin-left: -14px;
 }
@@ -329,7 +329,7 @@ body { font-family: var(--font); background: var(--bg); color: var(--text); min-
 .art-num {
   font-family: var(--font);
   font-size: 0.68rem;
-  color: #b8923a;
+  color: var(--gold);
   font-weight: 600;
   letter-spacing: 0.14em;
   flex-shrink: 0;
@@ -419,7 +419,7 @@ mark.current {
 ._ai-msg.b {
   align-self: flex-start; color: #111;
   background: #f5f4f0;
-  border-left: 2px solid #b8923a;
+  border-left: 2px solid var(--gold);
   border-radius: 0 6px 6px 0;
   padding: 10px 13px;
   max-width: 94%;
@@ -614,9 +614,9 @@ h4:hover .art-ai-trigger,
   #_memo-body, #_comp-body { padding: 0; overflow: visible; }
   ._comp-form { display: none; }
   .print-cover{display:flex!important;flex-direction:column;align-items:center;justify-content:center;min-height:86vh;text-align:center;page-break-after:always;break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .print-cover .pc-emblem{font-size:52px;color:#b8923a;line-height:1;margin-bottom:28px;}
+  .print-cover .pc-emblem{font-size:52px;color:var(--gold);line-height:1;margin-bottom:28px;}
   .print-cover .pc-title{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:600;font-size:34pt;color:#1b1b19;margin:0;}
-  .print-cover .pc-rule{width:64px;height:2px;background:#b8923a;margin:24px auto;}
+  .print-cover .pc-rule{width:64px;height:2px;background:var(--gold);margin:24px auto;}
   .print-cover .pc-sub{font-family:Arial,Helvetica,sans-serif;font-size:12pt;font-weight:700;letter-spacing:.45em;text-transform:uppercase;color:#8a7430;margin:0;padding-left:.45em;}
   .print-cover .pc-foot{margin-top:42px;font-family:Arial,Helvetica,sans-serif;font-size:8pt;letter-spacing:.2em;text-transform:uppercase;color:#a39e95;}
 }
@@ -909,7 +909,7 @@ h4:hover .art-ai-trigger,
     font-weight: 600;
     color: var(--text);
     background: none;
-    border: 1px solid rgba(184,146,58,0.45);
+    border: 1px solid rgba(163,25,31,0.45);
     border-radius: 4px;
     padding: 5px 9px;
     cursor: pointer;
@@ -917,7 +917,7 @@ h4:hover .art-ai-trigger,
     white-space: nowrap;
     transition: border-color 0.12s, color 0.12s;
   }
-  #_toc-toggle:hover { border-color: #b8923a; color: #b8923a; }
+  #_toc-toggle:hover { border-color: var(--gold); color: var(--gold); }
 
   .content-wrap { padding: 32px 28px 80px; max-width: 720px; margin: 0 auto; }
   .topbar-title { display: none; }
@@ -996,3 +996,58 @@ footer {
   margin-top: 80px;
   max-width: var(--content);
 }
+
+/* ════════════ Register redesign (2026-11-14) ════════════
+   Same language as the last layer of site.css: a dark bar, a plain sans for navigation, the law itself
+   in a reading serif, articles marked in one red, links in one blue, a yellow keyboard focus, square
+   controls, no shadows and no gold. Last on purpose, so it overrides without rewriting what is above. */
+:root{
+  --font:'Public Sans',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+  --ink:#16222c; --bg:#ffffff; --text:#1b1f23; --muted:#5a636b; --border:#d3d9de; --panel:#f3f5f7;
+  --accent:#1d4f91; --gold:#a3191f; --focus:#ffbf47; --toc-hover:#f3f5f7;
+  --radius:3px; --radius-sm:2px; --shadow-sm:none; --shadow-md:none;
+}
+html body{background:#fff;}
+html body *:not(#_ai-btn){box-shadow:none !important;text-shadow:none !important;}
+html body :focus-visible{outline:3px solid var(--focus) !important;outline-offset:0 !important;}
+html body input:focus,html body textarea:focus,html body select:focus{outline:3px solid var(--focus) !important;border-color:var(--ink) !important;}
+
+html body .topbar{background:var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none;border:0;color:#fff;}
+html body .back-link,html body .topbar-title{color:#fff;letter-spacing:0;text-transform:none;font-family:var(--font);font-weight:600;font-style:normal;}
+html body .back-link{border-right-color:rgba(255,255,255,.18);}
+html body .back-link:hover{background:rgba(255,255,255,.08);color:#fff;text-decoration:underline;}
+html body #search-input{border-radius:0 !important;border:2px solid #fff;background:#fff;color:var(--text);}
+html body #search-prev,html body #search-next,html body #search-clear{color:#fff;}
+html body #search-count{color:#c7d0d8;}
+html body #progress-bar{background:var(--focus);}
+
+html body .toc-label{color:var(--gold);letter-spacing:.06em;}
+html body .toc-label::before{display:none;}
+html body .toc-item a{color:var(--text);font-size:.85rem;}
+html body .toc-item a:hover{background:var(--panel);text-decoration:underline;}
+html body .toc-item.active > a{color:var(--ink);background:var(--panel);border-left:4px solid var(--gold);font-weight:700;}
+html body .toc-item.level-4 a{color:var(--muted);}
+
+html body .law-header::after{background:var(--ink);height:4px;}
+html body .law-header h1{font-family:var(--font);font-weight:700;letter-spacing:-.015em;font-style:normal;}
+html body .law-ref{color:var(--muted);letter-spacing:.02em;text-transform:none;font-size:.9rem;}
+
+html body #content h2{font-size:.8rem;letter-spacing:.08em;color:var(--gold);}
+html body #content h2::before{border-top:1px solid var(--ink);}
+html body #content h3{font-family:var(--font);font-weight:700;border-left:4px solid var(--ink);letter-spacing:0;}
+html body #content h4{font-family:var(--font);font-weight:700;}
+html body .art-num{color:var(--gold);font-family:var(--font);font-style:normal;}
+html body #content p{font-family:var(--font-serif);font-size:1.06rem;line-height:1.7;color:var(--text);}
+html body mark{background:#fff0a8;}
+html body mark.current{background:var(--focus);}
+
+html body input:not([type=checkbox]):not([type=radio]),html body textarea,html body select{border-radius:0 !important;}
+html body button:not(#_ai-btn){border-radius:2px !important;font-family:var(--font);}
+html body .plain-lang-btn,html body .memo-btn,html body .hdr-action-btn,html body ._chip{border:1px solid #8a949c;background:#fff;color:var(--text);font-weight:600;letter-spacing:0;text-transform:none;}
+html body .plain-lang-btn:hover,html body .memo-btn:hover,html body .hdr-action-btn:hover,html body ._chip:hover{border-color:var(--ink);background:var(--panel);}
+html body .situation-form{background:var(--panel);border:0;border-left:5px solid var(--gold);border-radius:0;}
+html body .situation-btn,html body #_ai-send,html body #_xl-go,html body #_comp-gen{background:var(--ink);color:#fff;}
+html body #_ai-btn{background:var(--ink);}
+html body #_ai-panel,html body #_hl-panel,html body #_xl-panel,html body #_afate-panel,html body ._memo-inner,html body ._comp-inner,html body ._bm-inner{border-radius:0 !important;border:1px solid var(--ink);border-top:4px solid var(--ink);}
+html body .situation-label{font-size:1rem;font-weight:700;letter-spacing:0;text-transform:none;color:var(--text);}

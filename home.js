@@ -24,7 +24,15 @@
     { title: 'Organizimi i Pushtetit Gjyqësor',                 file: 'organizimi-pushtetit-gjyqesor.html' },
     { title: 'Organizimi i Pushtetit Gjyqësor (i përditësuar)', file: 'organizimi-pushtetit-gjyqesor-v2.html' },
     { title: 'Ligj për Noterinë',                     file: 'noteria.html' },
-    { title: 'Shërbimi Përmbarimor Gjyqësor Privat',  file: 'sherbimi-permbarimor.html' }
+    { title: 'Shërbimi Përmbarimor Gjyqësor Privat',  file: 'sherbimi-permbarimor.html' },
+    { title: 'Ligj për Mbrojtjen e të Dhënave Personale', file: 'mbrojtja-te-dhenave.html' },
+    { title: 'Ligj për të Drejtat e Autorit', file: 'te-drejtat-autorit.html' },
+    { title: 'Ndryshimet e vitit 2026 në Ligjin për të Drejtat e Autorit', file: 'te-drejtat-autorit-ndryshime-2026.html' },
+    { title: 'Ligj për Qendrën Kombëtare të Biznesit', file: 'qendra-kombetare-biznesit.html' },
+    { title: 'Ligj për Tregtinë Elektronike', file: 'tregtia-elektronike.html' },
+    { title: 'Ligj për Mbrojtjen e Konsumatorit', file: 'mbrojtja-konsumatorit.html' },
+    { title: 'Ligj për Procedurat Tatimore', file: 'procedurat-tatimore.html' },
+    { title: 'Ligj për Tatimin mbi të Ardhurat', file: 'tatimi-mbi-te-ardhurat.html' }
   ];
   var TIP_TOPICS = [
     'kontratat gojore', 'lejet e ndërtimit', 'garancitë e produktit', 'pushimet vjetore',

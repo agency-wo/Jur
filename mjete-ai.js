@@ -1031,7 +1031,23 @@
         'Kodit Ajror':'kodi-ajror.html','Kodi Ajror':'kodi-ajror.html',
         'Dispozitave Zbatuese të Kodit Doganor':'dispozita-zbatuese-kodi-doganor.html','Dispozita Zbatuese':'dispozita-zbatuese-kodi-doganor.html',
         'Statusit të Gjyqtarëve dhe Prokurorëve':'statusi-gjyqtareve-prokuroreve.html','Gjyqtarëve dhe Prokurorëve':'statusi-gjyqtareve-prokuroreve.html',
-        'Organizimit të Pushtetit Gjyqësor (i përditësuar)':'organizimi-pushtetit-gjyqesor-v2.html'
+        'Organizimit të Pushtetit Gjyqësor (i përditësuar)':'organizimi-pushtetit-gjyqesor-v2.html',
+        'Mbrojtjen e të Dhënave Personale':'mbrojtja-te-dhenave.html',
+        'mbrojtjen e të dhënave personale':'mbrojtja-te-dhenave.html',
+        'Drejtat e Autorit':'te-drejtat-autorit.html',
+        'të drejtat e autorit':'te-drejtat-autorit.html',
+        'ligjin nr. 110/2026':'te-drejtat-autorit-ndryshime-2026.html',
+        'Ligji nr. 110/2026':'te-drejtat-autorit-ndryshime-2026.html',
+        'Qendrën Kombëtare të Biznesit':'qendra-kombetare-biznesit.html',
+        'Qendrës Kombëtare të Biznesit':'qendra-kombetare-biznesit.html',
+        'Tregtinë Elektronike':'tregtia-elektronike.html',
+        'tregtinë elektronike':'tregtia-elektronike.html',
+        'Mbrojtjen e Konsumatorit':'mbrojtja-konsumatorit.html',
+        'mbrojtjen e konsumatorit':'mbrojtja-konsumatorit.html',
+        'Procedurat Tatimore':'procedurat-tatimore.html',
+        'procedurat tatimore':'procedurat-tatimore.html',
+        'Tatimin mbi të Ardhurat':'tatimi-mbi-te-ardhurat.html',
+        'tatimin mbi të ardhurat':'tatimi-mbi-te-ardhurat.html'
       };
       var LAW_NAMES_SORTED = Object.keys(LAW_MAP).sort(function(a,b){ return b.length - a.length; });
       var LAW_RE = new RegExp('(' + LAW_NAMES_SORTED.map(function(n){ return n.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }).join('|') + ')','g');
@@ -2880,7 +2896,7 @@
       }
 
       // ── Case Study: generate a teaching case grounded on the selected law ──
-      var CS_LAW={'Kushtetuta e Republikës së Shqipërisë':'kushtetuta.html','Kodi Civil':'kodi-civil.html','Kodi Penal':'kodi-penal.html','Kodi i Procedurës Civile':'kodi-procedure-civile.html','Kodi i Procedurës Penale':'kodi-procedure-penale.html','Kodi i Familjes':'kodi-familjes.html','Kodi Rrugor':'kodi-rrugor.html','Kodi Ajror':'kodi-ajror.html','Kodi Doganor':'kodi-doganor.html','Kodi i Drejtësisë Penale për të Mitur':'drejtesia-penale-mitur.html','Dispozita Zbatuese të Kodit Doganor':'dispozita-zbatuese-kodi-doganor.html','Ligj për Tregtarët dhe Shoqëritë Tregtare':'shoqerite-tregtare.html','Ligj për Falimentimin':'falimentimi.html','Statusi i Gjyqtarëve dhe Prokurorëve':'statusi-gjyqtareve-prokuroreve.html','Organizimi i Pushtetit Gjyqësor':'organizimi-pushtetit-gjyqesor.html','Organizimi i Pushtetit Gjyqësor (i përditësuar)':'organizimi-pushtetit-gjyqesor-v2.html','Ligj për Noterinë':'noteria.html','Shërbimi Përmbarimor Gjyqësor Privat':'sherbimi-permbarimor.html'};
+      var CS_LAW={'Kushtetuta e Republikës së Shqipërisë':'kushtetuta.html','Kodi Civil':'kodi-civil.html','Kodi Penal':'kodi-penal.html','Kodi i Procedurës Civile':'kodi-procedure-civile.html','Kodi i Procedurës Penale':'kodi-procedure-penale.html','Kodi i Familjes':'kodi-familjes.html','Kodi Rrugor':'kodi-rrugor.html','Kodi Ajror':'kodi-ajror.html','Kodi Doganor':'kodi-doganor.html','Kodi i Drejtësisë Penale për të Mitur':'drejtesia-penale-mitur.html','Dispozita Zbatuese të Kodit Doganor':'dispozita-zbatuese-kodi-doganor.html','Ligj për Tregtarët dhe Shoqëritë Tregtare':'shoqerite-tregtare.html','Ligj për Falimentimin':'falimentimi.html','Statusi i Gjyqtarëve dhe Prokurorëve':'statusi-gjyqtareve-prokuroreve.html','Organizimi i Pushtetit Gjyqësor':'organizimi-pushtetit-gjyqesor.html','Organizimi i Pushtetit Gjyqësor (i përditësuar)':'organizimi-pushtetit-gjyqesor-v2.html','Ligj për Noterinë':'noteria.html','Shërbimi Përmbarimor Gjyqësor Privat':'sherbimi-permbarimor.html','Ligj për Mbrojtjen e të Dhënave Personale':'mbrojtja-te-dhenave.html','Ligj për të Drejtat e Autorit':'te-drejtat-autorit.html','Ndryshimet e vitit 2026 në Ligjin për të Drejtat e Autorit':'te-drejtat-autorit-ndryshime-2026.html','Ligj për Qendrën Kombëtare të Biznesit':'qendra-kombetare-biznesit.html','Ligj për Tregtinë Elektronike':'tregtia-elektronike.html','Ligj për Mbrojtjen e Konsumatorit':'mbrojtja-konsumatorit.html','Ligj për Procedurat Tatimore':'procedurat-tatimore.html','Ligj për Tatimin mbi të Ardhurat':'tatimi-mbi-te-ardhurat.html'};
       function csConfig(){ var law=$('cs-law').value; if(!law){ $('cs-law').focus(); return null; } var lf=CS_LAW[law]||'kodi-civil.html';
         return { title:'Rast Ligjor Mësimor', eyebrow:'Rast Studimor — '+law, lawFiles:[lf], input:'Ligji: '+law,
           aiSections:[

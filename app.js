@@ -1041,6 +1041,14 @@ const _LAW_LIST = [
   ['Organizimi i Pushtetit Gjyqësor (i përditësuar)', 'organizimi-pushtetit-gjyqesor-v2.html'],
   ['Ligj për Noterinë',                               'noteria.html'],
   ['Shërbimi Përmbarimor Gjyqësor Privat',            'sherbimi-permbarimor.html'],
+  ['Ligj për Mbrojtjen e të Dhënave Personale', 'mbrojtja-te-dhenave.html'],
+  ['Ligj për të Drejtat e Autorit', 'te-drejtat-autorit.html'],
+  ['Ndryshimet e vitit 2026 në Ligjin për të Drejtat e Autorit', 'te-drejtat-autorit-ndryshime-2026.html'],
+  ['Ligj për Qendrën Kombëtare të Biznesit', 'qendra-kombetare-biznesit.html'],
+  ['Ligj për Tregtinë Elektronike', 'tregtia-elektronike.html'],
+  ['Ligj për Mbrojtjen e Konsumatorit', 'mbrojtja-konsumatorit.html'],
+  ['Ligj për Procedurat Tatimore', 'procedurat-tatimore.html'],
+  ['Ligj për Tatimin mbi të Ardhurat', 'tatimi-mbi-te-ardhurat.html'],
 ];
 
 const _xlLh = document.querySelector('.law-header');

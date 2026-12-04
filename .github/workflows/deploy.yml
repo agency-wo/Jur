@@ -28,7 +28,10 @@ jobs:
         uses: actions/cache@v4
         with:
           path: /home/runner/.pdf_cache
-          key: law-pdfs-v1
+          # Keyed on build.py so a new or changed law saves a fresh cache; the old one is restored
+          # first, so only the new PDFs are downloaded. A fixed key never saved again after its first hit.
+          key: law-pdfs-${{ hashFiles('build.py') }}
+          restore-keys: law-pdfs-
 
       - name: Set up Python
         uses: actions/setup-python@v5

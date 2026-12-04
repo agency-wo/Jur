@@ -6,10 +6,12 @@ Requirements:
     pip install pdfplumber gdown jinja2
 """
 
+import hashlib
 import json
 import os
 import re
 import sys
+import urllib.request
 import pdfplumber
 import gdown
 from jinja2 import Template
@@ -37,6 +39,25 @@ LAWS = [
     {"file": "organizimi-pushtetit-gjyqesor-v2.html","title": "Organizimi i Pushtetit Gjyqësor (i përditësuar)", "ref": "Ligj Nr. 98/2016 (i përditësuar)", "id": "1IbX4A2pT3WSHuZkmCDLOpOAnkUrstioA"},
     {"file": "noteria.html",                         "title": "Ligj për Noterinë",                               "ref": "Ligj Nr. 110/2018",                 "id": "1vENYbtpmN1BzdQe2xHYQ1thurJCrJV5r"},
     {"file": "sherbimi-permbarimor.html",            "title": "Shërbimi Përmbarimor Gjyqësor Privat",            "ref": "Ligj Nr. 10031 · datë 11.12.2008",  "id": "1PCOFOfKZ9EqiZMl1chJO4IK_75f4tJ-h"},
+    # From the Official Publications Centre (qbz.gov.al), not Drive: "qbz" is the sha256 of the
+    # official PDF, served at https://qbz.gov.al/pdf/<sha256>.pdf and checked on download, so a
+    # deploy always builds the exact text pinned here. The consolidated texts ("i përditësuar")
+    # are QBZ's latest version of each act as of 2026-12-04. To update one, take the newest
+    # version's pdf.sha256 from https://qbz.gov.al/api/v1/acts/<actId>/versions.
+    # x_tol 1.5: these PDFs set words closer than the Drive ones; at 2 the copyright text glues
+    # words ("PËRTËDREJTATEAUTORIT"). Measured: 1.5 splits every glued word and splits nothing more.
+    {"file": "mbrojtja-te-dhenave.html",             "title": "Ligj për Mbrojtjen e të Dhënave Personale",       "ref": "Ligj Nr. 124/2024 · datë 19.12.2024 (i përditësuar)", "qbz": "7c15e31417944b5870fdf6f040ae552604b3956737a10af13c73ec67e07999b4", "x_tol": 1.5},
+    {"file": "tregtia-elektronike.html",             "title": "Ligj për Tregtinë Elektronike",                   "ref": "Ligj Nr. 10128 · datë 11.5.2009 (i përditësuar)", "qbz": "6938665bccab803c0d9cc3bfdb954f94c0a49faaf48356324143d5b0e1860c63", "x_tol": 1.5},
+    {"file": "mbrojtja-konsumatorit.html",           "title": "Ligj për Mbrojtjen e Konsumatorit",               "ref": "Ligj Nr. 116/2026 · datë 29.10.2026 (hyn në fuqi 6 muaj pas botimit në FZ nr. 244, 11.11.2026; deri atëherë zbatohet ligji nr. 9902/2008)", "qbz": "81182822ea6dd8a57da94009203d6f85460cb10f2e4a50af53cb3eb624bed62f", "x_tol": 1.5},
+    {"file": "qendra-kombetare-biznesit.html",       "title": "Ligj për Qendrën Kombëtare të Biznesit",          "ref": "Ligj Nr. 131/2015 · datë 26.11.2015 (i përditësuar)", "qbz": "4433ed679dddbaa41007ee4e74b99bfaa6f23a48b788ceb2261371e70cd0837a", "x_tol": 1.5},
+    {"file": "procedurat-tatimore.html",             "title": "Ligj për Procedurat Tatimore",                    "ref": "Ligj Nr. 9920 · datë 19.5.2008 (i përditësuar)", "qbz": "4a352275c5a9aa6e761ebee54bf2fdd43030913ad5a614b5b6c1832f43ea5f76", "x_tol": 1.5},
+    {"file": "tatimi-mbi-te-ardhurat.html",          "title": "Ligj për Tatimin mbi të Ardhurat",                "ref": "Ligj Nr. 29/2023 · datë 30.3.2023 (i përditësuar)", "qbz": "46b7391bd5a4fd726a012ddad835fab5a358f5c89e4671ef22e6d0d3a63ad10f", "x_tol": 1.5},
+    # QBZ's consolidated copyright text stops at the 2022 amendment; law 110/2026 amends it again
+    # and has no consolidated text yet, so it stands beside it as its own act until one exists.
+    {"file": "te-drejtat-autorit.html",              "title": "Ligj për të Drejtat e Autorit",                   "ref": "Ligj Nr. 35/2016 · datë 31.3.2016 (i përditësuar deri në 2022; shih edhe ligjin nr. 110/2026)", "qbz": "e67de924b20bdf67c3424ca023981c9fef10e0874c5f76bf005c2d31f677d861", "x_tol": 1.5},
+    # An amending act quotes whole articles of the act it amends ("Neni 5 ndryshohet si më poshtë:
+    # Neni 5 ..."), so only its own articles, numbered 1, 2, 3 in order, become headings.
+    {"file": "te-drejtat-autorit-ndryshime-2026.html", "title": "Ndryshimet e vitit 2026 në Ligjin për të Drejtat e Autorit", "ref": "Ligj Nr. 110/2026 · datë 22.10.2026", "qbz": "c8354e240d69a2bd847331af1ab73e20f1974742fce1134a074b36d85fb5076a", "x_tol": 1.5, "sequential": True},
 ]
 
 # ── Albanian legal structure patterns ─────────────────────────────────────────
@@ -74,12 +95,36 @@ def download_pdf(drive_id: str, dest_path: str) -> bool:
         print(f"  ✗ Download failed: {e}", file=sys.stderr)
         return False
 
-def extract_text(pdf_path: str) -> list[str]:
+def download_qbz(sha256: str, dest_path: str) -> bool:
+    """Download an official PDF from qbz.gov.al by its sha256 and refuse any other bytes."""
+    if os.path.exists(dest_path) and _sha256(dest_path) == sha256:
+        print(f"   (cached)")
+        return True
+    url = f"https://qbz.gov.al/pdf/{sha256}.pdf"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (law-library build)"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = r.read()
+    except Exception as e:
+        print(f"  ✗ Download failed: {e}", file=sys.stderr)
+        return False
+    if hashlib.sha256(data).hexdigest() != sha256:
+        print(f"  ✗ {url} did not match its sha256; not used", file=sys.stderr)
+        return False
+    with open(dest_path, 'wb') as f:
+        f.write(data)
+    return True
+
+def _sha256(path: str) -> str:
+    with open(path, 'rb') as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+def extract_text(pdf_path: str, x_tol: float = 2) -> list[str]:
     """Extract text lines from a PDF using pdfplumber."""
     lines = []
     with pdfplumber.open(pdf_path) as pdf:
         for page in pdf.pages:
-            text = page.extract_text(x_tolerance=2, y_tolerance=2)
+            text = page.extract_text(x_tolerance=x_tol, y_tolerance=2)
             if not text:
                 continue
             for line in text.splitlines():
@@ -92,15 +137,20 @@ def extract_text(pdf_path: str) -> list[str]:
                 lines.append(line)
     return lines
 
-def parse_structure(lines: list[str]) -> tuple[str, dict]:
+def parse_structure(lines: list[str], sequential: bool = False, unique: bool = False) -> tuple[str, dict]:
     """
     Convert raw text lines into structured HTML and a {article_num: body_text} dict.
     Detects: PJESA (h2), TITULLI/KREU (h3), Neni (h4 with id anchor), paragraphs.
+    sequential: only 'Neni N' with N one more than the last heading is a heading (amending acts,
+    whose quoted articles of the amended act would otherwise overwrite their own).
+    unique: a number already seen is body text, not a heading. Law 116/2026 ends on a comparison
+    table whose cell "Neni 46 (ë)." would otherwise replace the real article 46. Set for the QBZ
+    acts only, so the Drive-built acts stay exactly as they were.
     """
     html_parts = []
     buffer = []
     articles = {}
-    state = {'num': None, 'parts': []}
+    state = {'num': None, 'parts': [], 'last': 0}
 
     def flush_buffer():
         if buffer:
@@ -147,10 +197,14 @@ def parse_structure(lines: list[str]) -> tuple[str, dict]:
             text  = f"{label} {rest}".strip() if rest else label
             html_parts.append(f'<h3>{escape_html(text)}</h3>')
 
-        elif m_neni and not _is_citation(m_neni):
+        elif m_neni and not _is_citation(m_neni) and (
+                not sequential or m_neni.group(2) == str(state['last'] + 1)) and (
+                not unique or (m_neni.group(2) not in articles and m_neni.group(2) != state['num'])):
             flush_buffer(); finalize_neni()
             neni_label = m_neni.group(1)          # "Neni 698" or "Neni 698/a"
             neni_num   = neni_label[5:].strip()   # "698" or "698/a"
+            if sequential:
+                state['last'] += 1
             rest       = m_neni.group(3) or ''
             state['num']   = neni_num
             state['parts'] = [rest] if rest else []
@@ -253,8 +307,12 @@ def build_law(law: dict, tmp_dir: str):
     pdf_path = os.path.join(tmp_dir, law["file"].replace('.html', '.pdf'))
 
     # Download
-    print(f"   Downloading {law['id']}…")
-    ok = download_pdf(law["id"], pdf_path)
+    if law.get("qbz"):
+        print(f"   Downloading qbz.gov.al/pdf/{law['qbz'][:12]}…")
+        ok = download_qbz(law["qbz"], pdf_path)
+    else:
+        print(f"   Downloading {law['id']}…")
+        ok = download_pdf(law["id"], pdf_path)
     if not ok:
         print(f"   ✗ Skipping — could not download PDF.")
         return
@@ -262,7 +320,7 @@ def build_law(law: dict, tmp_dir: str):
     # Extract text
     print(f"   Extracting text…")
     try:
-        lines = extract_text(pdf_path)
+        lines = extract_text(pdf_path, law.get("x_tol", 2))
     except Exception as e:
         print(f"   ✗ Extraction failed: {e}")
         return
@@ -270,7 +328,7 @@ def build_law(law: dict, tmp_dir: str):
     print(f"   {len(lines)} lines extracted.")
 
     # Parse into HTML + collect article text
-    body_html, articles = parse_structure(lines)
+    body_html, articles = parse_structure(lines, law.get("sequential", False), bool(law.get("qbz")))
 
     # Render template
     html = HTML_TEMPLATE.render(title=title, ref=ref, body=body_html)

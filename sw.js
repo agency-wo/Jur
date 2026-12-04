@@ -1,6 +1,6 @@
 // Service worker — offline app shell + runtime caching for law pages, data, and fonts.
 // Strategy:
-//   • Precache: hub pages + all 18 law pages + core JS/CSS; law-article JSON (data/*) is
+//   • Precache: hub pages + all 26 law pages + core JS/CSS; law-article JSON (data/*) is
 //     added at install from the manifest when the build produced it (no guaranteed-404 entry).
 //   • config.js and page navigations: NETWORK-FIRST (fresh content/keys right after a deploy),
 //     falling back to cache offline.
@@ -21,14 +21,15 @@ var SHELL_ASSETS = [
   'site.css', 'site.js', 'ai.js', 'mjete-ai.js', 'style.css', 'app.js',
   'home.js', 'ligjet-search.js', 'ligjet-search-worker.js',
   'manifest.webmanifest', 'icon.svg',
-  // the 18 law pages — offline-readable without a prior visit
+  // the 26 law pages — offline-readable without a prior visit
   'kushtetuta.html', 'kodi-civil.html', 'kodi-penal.html',
   'kodi-procedure-civile.html', 'kodi-procedure-penale.html', 'kodi-familjes.html',
   'kodi-rrugor.html', 'kodi-ajror.html', 'kodi-doganor.html',
   'drejtesia-penale-mitur.html', 'dispozita-zbatuese-kodi-doganor.html',
   'shoqerite-tregtare.html', 'falimentimi.html', 'statusi-gjyqtareve-prokuroreve.html',
   'organizimi-pushtetit-gjyqesor.html', 'organizimi-pushtetit-gjyqesor-v2.html',
-  'noteria.html', 'sherbimi-permbarimor.html'
+  'noteria.html', 'sherbimi-permbarimor.html',
+  'mbrojtja-te-dhenave.html', 'te-drejtat-autorit.html', 'te-drejtat-autorit-ndryshime-2026.html', 'qendra-kombetare-biznesit.html', 'tregtia-elektronike.html', 'mbrojtja-konsumatorit.html', 'procedurat-tatimore.html', 'tatimi-mbi-te-ardhurat.html'
 ];
 
 self.addEventListener('install', function (e) {
